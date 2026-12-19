@@ -1,0 +1,78 @@
+{
+  "type": "FeatureCollection",
+  "name": "Regioes_Administrativas_Vitoria_ES",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "regiao": "Centro", "numero": 1, "descricao": "Região Administrativa 1 — Centro" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-40.3545,-20.3245],[-40.3245,-20.3245],[-40.3245,-20.3130],[-40.3545,-20.3130],[-40.3545,-20.3245]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "regiao": "Santo Antônio", "numero": 2, "descricao": "Região Administrativa 2 — Santo Antônio" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-40.3620,-20.3210],[-40.3420,-20.3210],[-40.3420,-20.2930],[-40.3620,-20.2930],[-40.3620,-20.3210]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "regiao": "Jucutuquara", "numero": 3, "descricao": "Região Administrativa 3 — Jucutuquara" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-40.3270,-20.3220],[-40.2935,-20.3220],[-40.2935,-20.3025],[-40.3270,-20.3025],[-40.3270,-20.3220]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "regiao": "Maruípe", "numero": 4, "descricao": "Região Administrativa 4 — Maruípe" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-40.3300,-20.3095],[-40.3090,-20.3095],[-40.3090,-20.2875],[-40.3300,-20.2875],[-40.3300,-20.3095]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "regiao": "Praia do Canto", "numero": 5, "descricao": "Região Administrativa 5 — Praia do Canto" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-40.3065,-20.3165],[-40.2760,-20.3165],[-40.2760,-20.2925],[-40.3065,-20.2925],[-40.3065,-20.3165]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "regiao": "Continental", "numero": 6, "descricao": "Região Administrativa 6 — Continental (Goiabeiras)" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-40.3070,-20.2760],[-40.2810,-20.2760],[-40.2810,-20.2515],[-40.3070,-20.2515],[-40.3070,-20.2760]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "regiao": "São Pedro", "numero": 7, "descricao": "Região Administrativa 7 — São Pedro" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-40.3510,-20.2930],[-40.3305,-20.2930],[-40.3305,-20.2780],[-40.3510,-20.2780],[-40.3510,-20.2930]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "regiao": "Jardim Camburi", "numero": 8, "descricao": "Região Administrativa 8 — Jardim Camburi" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-40.2805,-20.2715],[-40.2545,-20.2715],[-40.2545,-20.2465],[-40.2805,-20.2465],[-40.2805,-20.2715]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "regiao": "Jardim da Penha", "numero": 9, "descricao": "Região Administrativa 9 — Jardim da Penha" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-40.3025,-20.2915],[-40.2810,-20.2915],[-40.2810,-20.2685],[-40.3025,-20.2685],[-40.3025,-20.2915]]]
+      }
+    }
+  ]
+}

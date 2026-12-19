@@ -33,6 +33,54 @@ if ($method === 'GET' && $action === 'geojson') {
     exit;
 }
 
+// Camada embutida de Regiões Administrativas de Vitória/ES enriquecida com intensidade real do banco
+if ($method === 'GET' && $action === 'regioes_geojson') {
+    $geoFile = SGT_ROOT . '/install/vitoria_regioes.geojson';
+    if (!is_file($geoFile)) {
+        json_response(['ok' => false, 'erro' => 'Arquivo de regiões não disponível.'], 404);
+    }
+    $geo = json_decode((string)file_get_contents($geoFile), true);
+    if (!is_array($geo) || empty($geo['features'])) {
+        json_response(['ok' => false, 'erro' => 'GeoJSON de regiões inválido.'], 500);
+    }
+
+    $statsRows = $pdo->query(
+        "SELECT COALESCE(b.regiao_administrativa, '') AS regiao,
+                COUNT(DISTINCT b.id) AS bairros,
+                (SELECT COUNT(*) FROM visitas v INNER JOIN bairros b2 ON b2.id = v.bairro_id WHERE b2.regiao_administrativa = b.regiao_administrativa) AS visitas,
+                (SELECT COUNT(*) FROM demandas d INNER JOIN bairros b2 ON b2.id = d.bairro_id WHERE b2.regiao_administrativa = b.regiao_administrativa) AS demandas,
+                (SELECT COUNT(*) FROM voluntarios vl INNER JOIN bairros b2 ON b2.id = vl.bairro_id WHERE b2.regiao_administrativa = b.regiao_administrativa AND vl.status = 'ativo') AS voluntarios,
+                (SELECT COUNT(*) FROM propostas pr LEFT JOIN bairros b2 ON b2.id = pr.bairro_id WHERE COALESCE(pr.regiao_administrativa, b2.regiao_administrativa) = b.regiao_administrativa) AS propostas
+         FROM bairros b
+         WHERE b.ativo = 1 AND b.regiao_administrativa IS NOT NULL AND b.regiao_administrativa <> ''
+         GROUP BY b.regiao_administrativa"
+    )->fetchAll();
+
+    $byReg = [];
+    foreach ($statsRows as $r) {
+        $byReg[(string)$r['regiao']] = $r;
+    }
+
+    foreach ($geo['features'] as &$feat) {
+        $regName = (string)($feat['properties']['regiao'] ?? '');
+        $s = $byReg[$regName] ?? ['bairros' => 0, 'visitas' => 0, 'demandas' => 0, 'voluntarios' => 0, 'propostas' => 0];
+        $vis = (int)$s['visitas'];
+        $dem = (int)$s['demandas'];
+        $feat['properties']['bairros']     = (int)$s['bairros'];
+        $feat['properties']['visitas']     = $vis;
+        $feat['properties']['demandas']    = $dem;
+        $feat['properties']['voluntarios'] = (int)$s['voluntarios'];
+        $feat['properties']['propostas']   = (int)$s['propostas'];
+        $feat['properties']['intensidade'] = $vis + $dem;
+    }
+    unset($feat);
+
+    header('Content-Type: application/geo+json; charset=UTF-8');
+    header('Cache-Control: private, max-age=60');
+    echo json_encode($geo, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
 // Upload seguro de GeoJSON
 if ($method === 'POST' && $action === 'upload_geojson') {
     require_permission('mapa', 'criar');

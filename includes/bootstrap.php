@@ -52,3 +52,8 @@ if (session_status() === PHP_SESSION_NONE && PHP_SAPI !== 'cli') {
 
 require_once SGT_ROOT . '/includes/auth.php';
 require_once SGT_ROOT . '/includes/permissions.php';
+require_once SGT_ROOT . '/includes/migrations.php';
+
+if (sgt_is_installed() && PHP_SAPI !== 'cli') {
+    ensure_v2_schema();
+}

@@ -53,6 +53,23 @@ $navLink = static function (string $key, string $label, string $icon, string $hr
             <?= $navLink('agenda', 'Agenda', 'bi-calendar3', 'admin/agenda.php') ?>
         <?php endif; ?>
 
+        <?php if (has_permission('cobertura', 'ver') || has_permission('comunicacao', 'ver') || has_permission('propostas', 'ver') || has_permission('voluntarios', 'ver')): ?>
+        <div class="sgt-nav-section">Estratégia &amp; Comunicação</div>
+        <?php endif; ?>
+
+        <?php if (has_permission('cobertura', 'ver')): ?>
+            <?= $navLink('cobertura', 'Cobertura e metas', 'bi-bullseye', 'admin/cobertura.php') ?>
+        <?php endif; ?>
+        <?php if (has_permission('comunicacao', 'ver')): ?>
+            <?= $navLink('comunicacao', 'Comunicação e redes', 'bi-megaphone', 'admin/comunicacao.php') ?>
+        <?php endif; ?>
+        <?php if (has_permission('propostas', 'ver')): ?>
+            <?= $navLink('propostas', 'Plano de propostas', 'bi-journal-text', 'admin/propostas.php') ?>
+        <?php endif; ?>
+        <?php if (has_permission('voluntarios', 'ver')): ?>
+            <?= $navLink('voluntarios', 'Voluntários', 'bi-person-hearts', 'admin/voluntarios.php') ?>
+        <?php endif; ?>
+
         <?php if (has_permission('equipe', 'ver') || has_permission('contatos', 'ver') || has_permission('relatorios', 'ver') || has_permission('configuracoes', 'ver')): ?>
         <div class="sgt-nav-section">Administração</div>
         <?php endif; ?>

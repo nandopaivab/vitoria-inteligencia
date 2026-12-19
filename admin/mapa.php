@@ -110,9 +110,16 @@ include SGT_ROOT . '/includes/header.php';
                 <div><input class="form-check-input" type="checkbox" id="toggleEventos" checked><label class="form-check-label small" for="toggleEventos">Reuniões e eventos</label></div>
                 <span class="badge bg-light text-dark" id="cntEventos">0</span>
             </div>
-            <div class="form-check d-flex justify-content-between align-items-center">
+            <div class="form-check d-flex justify-content-between align-items-center mb-1">
                 <div><input class="form-check-input" type="checkbox" id="toggleDemandas" checked><label class="form-check-label small" for="toggleDemandas">Demandas por categoria</label></div>
                 <span class="badge bg-light text-dark" id="cntDemandas">0</span>
+            </div>
+            <div class="form-check d-flex justify-content-between align-items-center border-top pt-2 mt-2">
+                <div><input class="form-check-input" type="checkbox" id="toggleRegioes" checked><label class="form-check-label small fw-semibold text-navy" for="toggleRegioes">Regiões de Vitória (Intensidade)</label></div>
+                <span class="badge badge-soft-teal">9</span>
+            </div>
+            <div class="small text-muted mt-1" style="font-size:0.72rem;">
+                Intensidade: <span style="color:#94A3B8;">■</span> 0 · <span style="color:#38BDF8;">■</span> 1–5 · <span style="color:#0D9488;">■</span> 6–15 · <span style="color:#0F2942;">■</span> 16+
             </div>
         </div>
 

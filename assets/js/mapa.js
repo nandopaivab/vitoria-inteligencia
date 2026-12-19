@@ -16,6 +16,7 @@
     }).addTo(map);
 
     const layers = {
+        regioes: L.layerGroup().addTo(map),
         bairros: L.layerGroup().addTo(map),
         localidades: L.layerGroup().addTo(map),
         visitas: L.layerGroup().addTo(map),
@@ -284,6 +285,7 @@
 
     // Bind toggles de camadas
     [
+        ['toggleRegioes', 'regioes'],
         ['toggleBairros', 'bairros'],
         ['toggleLocalidades', 'localidades'],
         ['toggleVisitas', 'visitas'],
@@ -301,15 +303,61 @@
         });
     });
 
+    async function loadRegioesIntensity() {
+        try {
+            const res = await fetch(`${SGT.baseUrl}/api/mapa.php?action=regioes_geojson`);
+            const geo = await res.json();
+            layers.regioes.clearLayers();
+            const lyr = L.geoJSON(geo, {
+                style: function (feat) {
+                    const score = Number(feat.properties?.intensidade || 0);
+                    let fill = '#94A3B8';
+                    let opacity = 0.12;
+                    if (score >= 16) { fill = '#0F2942'; opacity = 0.34; }
+                    else if (score >= 6) { fill = '#0D9488'; opacity = 0.28; }
+                    else if (score >= 1) { fill = '#38BDF8'; opacity = 0.22; }
+                    return {
+                        color: '#0F2942',
+                        weight: 1.5,
+                        dashArray: '4 4',
+                        fillColor: fill,
+                        fillOpacity: opacity
+                    };
+                },
+                onEachFeature: function (feat, layer) {
+                    const p = feat.properties || {};
+                    layer.bindPopup(`
+                        <div style="min-width:200px;">
+                            <div class="fw-bold text-navy">${SGT.esc(p.descricao || p.regiao)}</div>
+                            <div class="small mt-1">
+                                Bairros: <strong>${p.bairros || 0}</strong><br>
+                                Visitas: <strong>${p.visitas || 0}</strong><br>
+                                Demandas: <strong>${p.demandas || 0}</strong><br>
+                                Voluntários ativos: <strong>${p.voluntarios || 0}</strong><br>
+                                Propostas: <strong>${p.propostas || 0}</strong>
+                            </div>
+                        </div>
+                    `);
+                }
+            });
+            lyr.addTo(layers.regioes);
+            if (lyr.bringToBack) lyr.bringToBack();
+        } catch (err) {
+            console.error('Erro ao carregar regiões GeoJSON', err);
+        }
+    }
+
     // Filtros
     document.getElementById('formFiltrosMapa')?.addEventListener('submit', function (e) {
         e.preventDefault();
-        loadMapData();
+        loadRegioesIntensity();
+    loadMapData();
     });
     document.getElementById('btnLimparFiltrosMapa')?.addEventListener('click', function () {
         document.getElementById('formFiltrosMapa')?.reset();
         map.setView([SGT.defaultLat, SGT.defaultLng], SGT.defaultZoom);
-        loadMapData();
+        loadRegioesIntensity();
+    loadMapData();
     });
 
     // Histórico de localidade (Offcanvas)
@@ -431,5 +479,6 @@
         showLocalidadeHistory: showLocalidadeHistory
     };
 
+    loadRegioesIntensity();
     loadMapData();
 })();

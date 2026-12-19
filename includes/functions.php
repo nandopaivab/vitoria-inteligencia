@@ -469,3 +469,125 @@ function localidade_tipos(): array
         'Outro',
     ];
 }
+
+/**
+ * Gera código sequencial anual de proposta (ex: PROP-2026-0001).
+ */
+function generate_proposta_codigo(): string
+{
+    $year = date('Y');
+    $prefix = "PROP-{$year}-";
+    $stmt = db()->prepare("SELECT codigo FROM propostas WHERE codigo LIKE :p ORDER BY id DESC LIMIT 1");
+    $stmt->execute([':p' => $prefix . '%']);
+    $last = $stmt->fetchColumn();
+    $seq = 1;
+    if (is_string($last) && preg_match('/(\d+)$/', $last, $m)) {
+        $seq = ((int)$m[1]) + 1;
+    }
+    return sprintf('%s%04d', $prefix, $seq);
+}
+
+/**
+ * @return array<string, array{label: string, icon: string, color: string}>
+ */
+function redes_sociais_meta(): array
+{
+    return [
+        'instagram' => ['label' => 'Instagram Feed/Carrossel', 'icon' => 'bi-instagram',  'color' => '#E1306C'],
+        'reels'     => ['label' => 'Instagram Reels',          'icon' => 'bi-film',       'color' => '#C13584'],
+        'tiktok'    => ['label' => 'TikTok',                   'icon' => 'bi-tiktok',     'color' => '#111827'],
+        'whatsapp'  => ['label' => 'Canal / Lista WhatsApp',   'icon' => 'bi-whatsapp',   'color' => '#16A34A'],
+        'youtube'   => ['label' => 'YouTube / Shorts',         'icon' => 'bi-youtube',    'color' => '#DC2626'],
+        'facebook'  => ['label' => 'Facebook',                 'icon' => 'bi-facebook',   'color' => '#1D4ED8'],
+        'outro'     => ['label' => 'Outro canal',              'icon' => 'bi-share',      'color' => '#475569'],
+    ];
+}
+
+/**
+ * @return array<int, string>
+ */
+function comunicacao_pilares(): array
+{
+    return [
+        'Diagnóstico de Bairro',
+        'Prestação de Contas',
+        'Agenda na Rua',
+        'Proposta Temática',
+        'Valorização Local',
+        'Institucional',
+    ];
+}
+
+/**
+ * @return array<int, string>
+ */
+function comunicacao_formatos(): array
+{
+    return [
+        'Reels / Vídeo curto (45-60s)',
+        'Carrossel (5-7 slides)',
+        'Card / Foto',
+        'Stories + Caixinha',
+        'Canal WhatsApp (Opt-in)',
+        'Vídeo longo / Entrevista',
+        'Nota / Texto',
+    ];
+}
+
+/**
+ * @return array<string, array{label: string, badge: string}>
+ */
+function comunicacao_statuses(): array
+{
+    return [
+        'ideia'     => ['label' => 'Ideia',      'badge' => 'secondary'],
+        'roteiro'   => ['label' => 'Roteiro',    'badge' => 'info'],
+        'gravacao'  => ['label' => 'Gravação',   'badge' => 'warning'],
+        'edicao'    => ['label' => 'Em edição',  'badge' => 'indigo'],
+        'agendado'  => ['label' => 'Agendado',   'badge' => 'primary'],
+        'publicado' => ['label' => 'Publicado',  'badge' => 'success'],
+        'arquivado' => ['label' => 'Arquivado',  'badge' => 'secondary'],
+    ];
+}
+
+/**
+ * @return array<string, array{label: string, badge: string}>
+ */
+function proposta_statuses(): array
+{
+    return [
+        'rascunho'    => ['label' => 'Rascunho',    'badge' => 'secondary'],
+        'em_consulta' => ['label' => 'Em consulta', 'badge' => 'warning'],
+        'validada'    => ['label' => 'Validada',    'badge' => 'teal'],
+        'publicada'   => ['label' => 'Publicada',   'badge' => 'success'],
+    ];
+}
+
+/**
+ * @return array<int, string>
+ */
+function voluntario_areas(): array
+{
+    return [
+        'Apoio em reuniões',
+        'Escuta comunitária',
+        'Comunicação e redes',
+        'Logística e eventos',
+        'Apoio técnico/temático',
+        'Mobilização de bairro',
+    ];
+}
+
+/**
+ * @return array<int, string>
+ */
+function voluntario_disponibilidades(): array
+{
+    return [
+        'Manhã',
+        'Tarde',
+        'Noite',
+        'Fins de semana',
+        'Flexível',
+    ];
+}

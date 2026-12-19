@@ -14,6 +14,13 @@ Plataforma web privada de gestão territorial e administrativa inicialmente conf
 8. **Contatos Administrativos** (`admin/contatos.php`) — Acesso restrito, finalidade administrativa documentada, base legal LGPD, ausência total de dados políticos/ideológicos/religiosos e mecanismos de direitos dos titulares (acesso/portabilidade JSON, retificação, restrição, anonimização irreversível e eliminação).
 9. **Relatórios** (`admin/relatorios.php`) — 7 relatórios gerenciais com gráficos e exportação nativa em **PDF** e **Excel (.xlsx)** com proteção de dados pessoais (LGPD).
 10. **Configurações** (`admin/configuracoes.php`) — Parâmetros institucionais, coordenadas padrão, política de retenção/expurgo LGPD e gestão de camadas GeoJSON.
+11. **Cobertura e Metas Territoriais** (`admin/cobertura.php`) — Semáforo de recência de visitas nos bairros de Vitória/ES (≤15d, 16–30d, >30d), mapa de cobertura e metas mensais por região administrativa.
+12. **Comunicação e Redes Sociais** (`admin/comunicacao.php`) — Calendário editorial e fluxo Kanban integrado a visitas, demandas e propostas reais, com sugestões automáticas do território, roteiros, legendas e métricas.
+13. **Plano de Propostas Colaborativas** (`admin/propostas.php`) — Estruturação de propostas temáticas/por bairro ancoradas nas demandas reais, com exportação de caderno em PDF e Excel.
+14. **Voluntários e Mobilização** (`admin/voluntarios.php`) — Gestão de voluntários por bairro em conformidade LGPD (opt-in explícito, portabilidade JSON, anonimização e tarefas de campo).
+15. **Regiões Administrativas GeoJSON (Intensidade)** — Camada embutida das 9 regiões administrativas de Vitória/ES no Mapa Territorial colorida conforme intensidade real de visitas e demandas.
+
+> **Atualização em servidores já instalados (Plesk):** basta executar `git pull` — o arquivo `includes/migrations.php` aplica automaticamente as novas tabelas e permissões (`install/migration_v2.sql`) de forma idempotente, sem perda de dados.
 
 ## Documentação
 
