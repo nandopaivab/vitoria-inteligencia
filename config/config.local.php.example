@@ -1,0 +1,16 @@
+<?php
+/**
+ * Modelo de configuração local do banco de dados.
+ * Em produção, este arquivo é gerado automaticamente pelo instalador (/install/)
+ * como config/config.local.php.
+ * NUNCA versione config/config.local.php com credenciais reais.
+ */
+return [
+    'db_host'    => 'localhost',
+    'db_port'    => '3306',
+    'db_name'    => 'nome_do_banco_plesk',
+    'db_user'    => 'usuario_mysql_plesk',
+    'db_pass'    => 'senha_forte_aqui',
+    'db_charset' => 'utf8mb4',
+    'app_secret' => 'gerado_automaticamente_pelo_instalador',
+];

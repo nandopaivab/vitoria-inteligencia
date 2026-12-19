@@ -1,26 +1,23 @@
-# =============================================================================
-# VITÓRIA INTELIGÊNCIA — Configuração Apache / Plesk (.htaccess)
-# =============================================================================
+# ============================================================================
+# Sistema de Gestão Territorial e Administrativa (SGT)
+# Regras Apache / Plesk para segurança e proteção de arquivos
+# ============================================================================
 
 Options -Indexes
-ServerSignature Off
 
-<IfModule mod_rewrite.c>
-    RewriteEngine On
+# Charset padrão UTF-8
+AddDefaultCharset UTF-8
 
-    # Bloquear acesso direto a pastas sensíveis de backend, banco, cron e storage
-    RewriteRule ^(app|config|cron|database|storage|views)(/.*)?$ - [F,L]
-
-    # Permitir acesso ao instalador visual em /install
-    RewriteRule ^install/?$ install/index.php [L,QSA]
-
-    # Permitir arquivos estáticos na pasta public/assets
-    RewriteCond %{REQUEST_FILENAME} -f
-    RewriteRule ^ - [L]
+# Cabeçalhos de segurança HTTP
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(self), microphone=(), camera=()"
 </IfModule>
 
-# Proteção de arquivos sensíveis (.sql, .log, .lock, .json internos, .sh, .py)
-<FilesMatch "\.(sql|log|lock|env|py|sh|bak)$">
+# Bloquear acesso direto a arquivos sensíveis e de documentação/estrutura
+<FilesMatch "(^\.|\.(sql|lock|log|env|ini|sh|bak|md|example|json)$)">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -30,17 +27,9 @@ ServerSignature Off
     </IfModule>
 </FilesMatch>
 
-# Permitir arquivos .geojson públicos para o mapa Leaflet
-<FilesMatch "\.geojson$">
-    <IfModule mod_authz_core.c>
-        Require all granted
-    </IfModule>
-</FilesMatch>
-
-# Cabeçalhos de Segurança HTTP
-<IfModule mod_headers.c>
-    Header always set X-Content-Type-Options "nosniff"
-    Header always set X-Frame-Options "SAMEORIGIN"
-    Header always set X-XSS-Protection "1; mode=block"
-    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+# Permitir explicitamente GeoJSON apenas via API autenticada (uploads já bloqueia scripts)
+# Bloquear acesso direto a pastas internas caso .htaccess de subdiretório seja ignorado
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|includes|docs)/ - [F,L]
 </IfModule>

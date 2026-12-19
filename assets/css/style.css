@@ -1,0 +1,492 @@
+/* ============================================================================
+   SGT — Sistema de Gestão Territorial e Administrativa
+   Identidade Visual Institucional Própria
+   Paleta: Navy Cívico (#0F2942) + Esmeralda Territorial (#0D7C66) + Neutros
+   ============================================================================ */
+
+:root {
+    --sgt-navy: #0F2942;
+    --sgt-navy-dark: #0A1D30;
+    --sgt-navy-light: #193C5E;
+    --sgt-teal: #0D7C66;
+    --sgt-teal-hover: #0A6351;
+    --sgt-teal-soft: #E6F4F1;
+    --sgt-amber: #D97706;
+    --sgt-bg: #F4F6F9;
+    --sgt-surface: #FFFFFF;
+    --sgt-border: #E2E8F0;
+    --sgt-text: #1E293B;
+    --sgt-muted: #64748B;
+    --sgt-sidebar-w: 266px;
+    --sgt-topbar-h: 64px;
+    --bs-primary: #0F2942;
+    --bs-primary-rgb: 15, 41, 66;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    background-color: var(--sgt-bg);
+    color: var(--sgt-text);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.925rem;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+.text-navy { color: var(--sgt-navy) !important; }
+.text-teal { color: var(--sgt-teal) !important; }
+.bg-navy { background-color: var(--sgt-navy) !important; }
+.bg-teal { background-color: var(--sgt-teal) !important; }
+
+.btn-primary {
+    background-color: var(--sgt-navy);
+    border-color: var(--sgt-navy);
+}
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--sgt-navy-light);
+    border-color: var(--sgt-navy-light);
+}
+.btn-teal {
+    background-color: var(--sgt-teal);
+    border-color: var(--sgt-teal);
+    color: #fff;
+}
+.btn-teal:hover, .btn-teal:focus {
+    background-color: var(--sgt-teal-hover);
+    border-color: var(--sgt-teal-hover);
+    color: #fff;
+}
+
+/* ----------------------------------------------------------------------------
+   Layout Principal (Sidebar + Topbar + Content)
+   ---------------------------------------------------------------------------- */
+.sgt-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sgt-sidebar {
+    width: var(--sgt-sidebar-w);
+    background: linear-gradient(180deg, var(--sgt-navy) 0%, var(--sgt-navy-dark) 100%);
+    color: #CBD5E1;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sgt-sidebar-brand {
+    height: var(--sgt-topbar-h);
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+    color: #fff;
+}
+
+.sgt-sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.9rem 0.75rem 1.5rem;
+}
+
+.sgt-nav-section {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(203, 213, 225, 0.48);
+    padding: 0.9rem 0.75rem 0.35rem;
+}
+
+.sgt-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.58rem 0.85rem;
+    margin-bottom: 0.18rem;
+    border-radius: 9px;
+    color: #CBD5E1;
+    text-decoration: none;
+    font-size: 0.885rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sgt-nav-link i {
+    font-size: 1.05rem;
+    width: 20px;
+    text-align: center;
+    opacity: 0.85;
+}
+
+.sgt-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+}
+
+.sgt-nav-link.active {
+    background-color: var(--sgt-teal);
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(13, 124, 102, 0.32);
+}
+
+.sgt-nav-link.active i {
+    opacity: 1;
+}
+
+.sgt-nav-sublink {
+    padding-left: 2.35rem;
+    font-size: 0.835rem;
+}
+
+.sgt-sidebar-footer {
+    padding: 0.85rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.75rem;
+    color: rgba(203, 213, 225, 0.65);
+}
+
+.sgt-main {
+    margin-left: var(--sgt-sidebar-w);
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.sgt-topbar {
+    height: var(--sgt-topbar-h);
+    background-color: var(--sgt-surface);
+    border-bottom: 1px solid var(--sgt-border);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.sgt-content {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+.sgt-footer {
+    padding: 0.9rem 1.5rem;
+    border-top: 1px solid var(--sgt-border);
+    background-color: var(--sgt-surface);
+    color: var(--sgt-muted);
+    font-size: 0.8rem;
+}
+
+.sgt-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    z-index: 1035;
+}
+
+@media (max-width: 991.98px) {
+    .sgt-sidebar {
+        transform: translateX(-100%);
+    }
+    .sgt-sidebar.open {
+        transform: translateX(0);
+    }
+    .sgt-sidebar-backdrop.open {
+        display: block;
+    }
+    .sgt-main {
+        margin-left: 0;
+    }
+    .sgt-content {
+        padding: 1rem;
+    }
+    .sgt-topbar {
+        padding: 0 1rem;
+    }
+}
+
+/* ----------------------------------------------------------------------------
+   Cards, KPIs, Badges e Tabelas
+   ---------------------------------------------------------------------------- */
+.sgt-card {
+    background-color: var(--sgt-surface);
+    border: 1px solid var(--sgt-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.sgt-card-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--sgt-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.kpi-card {
+    background: var(--sgt-surface);
+    border: 1px solid var(--sgt-border);
+    border-radius: 12px;
+    padding: 1.15rem 1.2rem;
+    height: 100%;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(15, 41, 66, 0.07);
+}
+
+.kpi-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.kpi-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--sgt-navy);
+    line-height: 1.15;
+}
+
+.kpi-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--sgt-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+/* Soft badges */
+.badge-soft-primary   { background: #DBEAFE; color: #1D4ED8; }
+.badge-soft-info      { background: #CFFAFE; color: #0E7490; }
+.badge-soft-warning   { background: #FEF3C7; color: #B45309; }
+.badge-soft-indigo    { background: #E0E7FF; color: #4338CA; }
+.badge-soft-success   { background: #DCFCE7; color: #15803D; }
+.badge-soft-danger    { background: #FEE2E2; color: #B91C1C; }
+.badge-soft-secondary { background: #E2E8F0; color: #475569; }
+.badge-soft-teal      { background: #CCFBF1; color: #0F766E; }
+
+.table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sgt-muted);
+    background-color: #F8FAFC;
+    border-bottom: 1px solid var(--sgt-border);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    vertical-align: middle;
+    border-color: #F1F5F9;
+}
+
+/* ----------------------------------------------------------------------------
+   Tela de Login
+   ---------------------------------------------------------------------------- */
+.login-body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 15% 20%, #193C5E 0%, #0F2942 45%, #081827 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 960px;
+}
+
+.login-shell {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    background: #FFFFFF;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.login-brand-pane {
+    background: linear-gradient(155deg, #0F2942 0%, #0D5C54 100%);
+    padding: 2.75rem;
+}
+
+.login-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.875rem;
+}
+
+.login-feature i {
+    color: #5EEAD4;
+    font-size: 1.1rem;
+    margin-top: 2px;
+}
+
+.login-form-pane {
+    padding: 2.75rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+@media (max-width: 991.98px) {
+    .login-shell {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        margin: 0 auto;
+    }
+    .login-form-pane {
+        padding: 2rem 1.5rem;
+    }
+}
+
+/* ----------------------------------------------------------------------------
+   Mapas Leaflet e Agenda
+   ---------------------------------------------------------------------------- */
+#mapaTerritorial {
+    height: calc(100vh - 220px);
+    min-height: 520px;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.mini-map-picker {
+    height: 230px;
+    border-radius: 8px;
+    border: 1px solid var(--sgt-border);
+    z-index: 1;
+}
+
+.map-pin-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    font-size: 13px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-left: 1px solid var(--sgt-border);
+    border-top: 1px solid var(--sgt-border);
+}
+
+.calendar-dow {
+    background: #F8FAFC;
+    padding: 0.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--sgt-muted);
+    text-transform: uppercase;
+    border-right: 1px solid var(--sgt-border);
+    border-bottom: 1px solid var(--sgt-border);
+}
+
+.calendar-cell {
+    min-height: 112px;
+    padding: 0.4rem;
+    background: #fff;
+    border-right: 1px solid var(--sgt-border);
+    border-bottom: 1px solid var(--sgt-border);
+    vertical-align: top;
+}
+
+.calendar-cell.other-month {
+    background: #F8FAFC;
+    color: #94A3B8;
+}
+
+.calendar-cell.is-today {
+    background: #F0FDF9;
+}
+
+.calendar-event-pill {
+    display: block;
+    font-size: 0.74rem;
+    padding: 2px 6px;
+    border-radius: 5px;
+    margin-bottom: 3px;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.calendar-event-pill:hover {
+    opacity: 0.9;
+    color: #fff;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 1.5rem;
+    padding-bottom: 1rem;
+    border-left: 2px solid var(--sgt-border);
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sgt-teal);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--sgt-teal);
+}
+
+.timeline-item:last-child {
+    border-left-color: transparent;
+}
+
+@media print {
+    .sgt-sidebar, .sgt-topbar, .sgt-footer, .no-print {
+        display: none !important;
+    }
+    .sgt-main {
+        margin-left: 0 !important;
+    }
+    .sgt-content {
+        padding: 0 !important;
+    }
+    .sgt-card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+}
