@@ -174,6 +174,7 @@ if ($method === 'POST' && $action === 'excluir_geojson') {
 
 // GET padrão: retorna todos os pontos filtrados do mapa
 $bairroId    = (int)($_GET['bairro_id'] ?? 0);
+$tipoLoc     = trim((string)($_GET['tipo_localidade'] ?? ''));
 $categoriaId = (int)($_GET['categoria_id'] ?? 0);
 $statusDem   = trim((string)($_GET['status_demanda'] ?? ''));
 $dataInicio  = sanitize_date($_GET['data_inicio'] ?? null);
@@ -202,6 +203,10 @@ $lParams = [];
 if ($bairroId > 0) {
     $lWhere[] = 'l.bairro_id = :bid';
     $lParams[':bid'] = $bairroId;
+}
+if ($tipoLoc !== '') {
+    $lWhere[] = 'l.tipo = :tloc';
+    $lParams[':tloc'] = $tipoLoc;
 }
 $stmtL = $pdo->prepare(
     'SELECT l.id, l.nome, l.tipo, l.endereco, l.latitude, l.longitude, l.bairro_id, b.nome AS bairro_nome,

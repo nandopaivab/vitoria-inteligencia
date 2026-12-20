@@ -458,13 +458,16 @@ function localidade_tipos(): array
 {
     return [
         'Unidade de Saúde',
-        'Escola / CMEI',
-        'Praça / Parque',
-        'Associação Comunitária',
+        'EMEF',
+        'CMEI',
+        'Escola / Educação',
+        'Praça',
+        'Parque / Área Ambiental',
         'Equipamento Esportivo',
+        'Assistência Social',
+        'Associação Comunitária',
         'Equipamento Público',
         'Ponto de Mobilidade',
-        'Área Ambiental',
         'Via / Ponto Crítico',
         'Outro',
     ];

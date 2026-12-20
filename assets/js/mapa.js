@@ -15,15 +15,32 @@
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
     }).addTo(map);
 
+    const locLayer = (typeof L.markerClusterGroup === 'function')
+        ? L.markerClusterGroup({ maxClusterRadius: 42, disableClusteringAtZoom: 16, showCoverageOnHover: false })
+        : L.layerGroup();
+
     const layers = {
         regioes: L.layerGroup().addTo(map),
         bairros: L.layerGroup().addTo(map),
-        localidades: L.layerGroup().addTo(map),
+        localidades: locLayer.addTo(map),
         visitas: L.layerGroup().addTo(map),
         eventos: L.layerGroup().addTo(map),
         demandas: L.layerGroup().addTo(map),
         geojson: L.layerGroup().addTo(map)
     };
+
+    function localidadeStyle(tipo) {
+        const t = String(tipo || '');
+        if (t === 'Unidade de Saúde') return { color: '#DC2626', icon: 'bi-hospital-fill' };
+        if (t === 'EMEF') return { color: '#1D4ED8', icon: 'bi-mortarboard-fill' };
+        if (t === 'CMEI') return { color: '#0284C7', icon: 'bi-backpack-fill' };
+        if (t === 'Escola / Educação') return { color: '#2563EB', icon: 'bi-book-fill' };
+        if (t === 'Praça') return { color: '#16A34A', icon: 'bi-tree-fill' };
+        if (t === 'Parque / Área Ambiental') return { color: '#15803D', icon: 'bi-flower1' };
+        if (t === 'Equipamento Esportivo') return { color: '#EA580C', icon: 'bi-trophy-fill' };
+        if (t === 'Assistência Social') return { color: '#BE185D', icon: 'bi-people-fill' };
+        return { color: '#0D7C66', icon: 'bi-geo-alt-fill' };
+    }
 
     const geojsonLayersById = {};
     let clickMarker = null;
@@ -82,12 +99,14 @@
     async function loadMapData() {
         const params = new URLSearchParams();
         const bairro = document.getElementById('filtroBairro')?.value || '';
+        const tipoLoc = document.getElementById('filtroTipoLocalidade')?.value || '';
         const cat = document.getElementById('filtroCategoria')?.value || '';
         const statusDem = document.getElementById('filtroStatusDemanda')?.value || '';
         const dtIni = document.getElementById('filtroDataInicio')?.value || '';
         const dtFim = document.getElementById('filtroDataFim')?.value || '';
 
         if (bairro) params.set('bairro_id', bairro);
+        if (tipoLoc) params.set('tipo_localidade', tipoLoc);
         if (cat) params.set('categoria_id', cat);
         if (statusDem) params.set('status_demanda', statusDem);
         if (dtIni) params.set('data_inicio', dtIni);
@@ -129,14 +148,15 @@
             m.addTo(layers.bairros);
         });
 
-        // 2. Localidades
+        // 2. Localidades (Equipamentos Públicos PMV + pontos cadastrados)
         (data.localidades || []).forEach(function (l) {
+            const st = localidadeStyle(l.tipo);
             const m = L.marker([parseFloat(l.latitude), parseFloat(l.longitude)], {
-                icon: createPin('#0D7C66', 'bi-geo-alt-fill', 28)
+                icon: createPin(st.color, st.icon, 26)
             });
             m.bindPopup(`
-                <div style="min-width:210px;">
-                    <span class="badge badge-soft-teal mb-1">${SGT.esc(l.tipo)}</span>
+                <div style="min-width:220px;">
+                    <span class="badge mb-1" style="background:${st.color}20;color:${st.color};">${SGT.esc(l.tipo)}</span>
                     <div class="fw-bold text-navy">${SGT.esc(l.nome)}</div>
                     <div class="small text-muted mb-2">${SGT.esc(l.bairro_nome)}${l.endereco ? ' · ' + SGT.esc(l.endereco) : ''}</div>
                     <div class="small mb-2">Visitas: <strong>${l.total_visitas}</strong> · Demandas: <strong>${l.total_demandas}</strong></div>

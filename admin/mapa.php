@@ -11,8 +11,11 @@ $usuarios = $pdo->query('SELECT id, nome FROM usuarios WHERE ativo = 1 ORDER BY 
 
 $pageTitle = 'Mapa Territorial';
 $activeMenu = 'mapa';
-$extraHead = '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">';
+$extraHead = '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">'
+    . '<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">'
+    . '<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="">';
 $extraScripts = '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>'
+    . '<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>'
     . '<script>window.SGT_MAP_PERMS = ' . json_encode([
         'localidades' => has_permission('localidades', 'criar'),
         'visitas'     => has_permission('visitas', 'criar'),
@@ -54,6 +57,15 @@ include SGT_ROOT . '/includes/header.php';
                         <option value="">Todos os bairros</option>
                         <?php foreach ($bairros as $b): ?>
                             <option value="<?= (int)$b['id'] ?>"><?= e($b['nome']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1">Equipamento / Localidade</label>
+                    <select id="filtroTipoLocalidade" class="form-select form-select-sm">
+                        <option value="">Todos os equipamentos</option>
+                        <?php foreach (localidade_tipos() as $tl): ?>
+                            <option value="<?= e($tl) ?>"><?= e($tl) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
@@ -120,6 +132,15 @@ include SGT_ROOT . '/includes/header.php';
             </div>
             <div class="small text-muted mt-1" style="font-size:0.72rem;">
                 Intensidade: <span style="color:#94A3B8;">■</span> 0 · <span style="color:#38BDF8;">■</span> 1–5 · <span style="color:#0D9488;">■</span> 6–15 · <span style="color:#0F2942;">■</span> 16+
+            </div>
+            <div class="border-top pt-2 mt-2 small text-muted" style="font-size:0.72rem;">
+                <strong>Equipamentos PMV:</strong>
+                <span style="color:#DC2626;">●</span> Saúde ·
+                <span style="color:#1D4ED8;">●</span> EMEF ·
+                <span style="color:#0284C7;">●</span> CMEI ·
+                <span style="color:#16A34A;">●</span> Praça/Parque ·
+                <span style="color:#EA580C;">●</span> Esporte ·
+                <span style="color:#BE185D;">●</span> Assist. Social
             </div>
         </div>
 

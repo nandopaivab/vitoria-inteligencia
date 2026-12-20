@@ -66,6 +66,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         flash_set('success', 'Localidade excluída com sucesso.');
         redirect('admin/localidades.php');
     }
+
+    if ($acao === 'importar_pmv') {
+        require_permission('localidades', 'criar');
+        $qtd = import_vitoria_equipamentos_pmv((int)$user['id']);
+        audit_log('localidades', 'importar_pmv_geoweb', null, "Importados {$qtd} equipamentos públicos oficiais da PMV (GeoWeb)");
+        if ($qtd > 0) {
+            flash_set('success', "{$qtd} equipamento(s) público(s) oficial(is) da PMV (GeoWeb) importado(s) com sucesso!");
+        } else {
+            flash_set('info', 'Todos os equipamentos públicos oficiais da PMV já constam no cadastro (ou importe os bairros de Vitória/ES primeiro).');
+        }
+        redirect('admin/localidades.php');
+    }
 }
 
 $busca = trim((string)($_GET['q'] ?? ''));
@@ -153,11 +165,18 @@ include SGT_ROOT . '/includes/header.php';
         <h2 class="h5 fw-bold text-navy mb-0">Localidades e Pontos de Referência</h2>
         <p class="text-muted small mb-0">Equipamentos públicos, associações, praças, vias e pontos acompanhados por bairro.</p>
     </div>
-    <div class="d-flex gap-2">
+    <div class="d-flex flex-wrap gap-2">
         <a href="<?= e(url('admin/bairros.php')) ?>" class="btn btn-outline-secondary btn-sm">
             <i class="bi bi-signpost-2 me-1"></i>Ver Bairros
         </a>
         <?php if (has_permission('localidades', 'criar')): ?>
+            <form method="post" class="m-0" data-confirm="Importar os equipamentos públicos oficiais da PMV/GeoWeb (Unidades de Saúde, EMEFs, CMEIs, Praças, Parques, Esporte e Assistência Social) que ainda não estiverem cadastrados?">
+                <?= csrf_field() ?>
+                <input type="hidden" name="acao" value="importar_pmv">
+                <button type="submit" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-cloud-download me-1"></i>Importar Equipamentos PMV (GeoWeb)
+                </button>
+            </form>
             <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalLocalidade">
                 <i class="bi bi-plus-lg me-1"></i>Nova Localidade
             </button>

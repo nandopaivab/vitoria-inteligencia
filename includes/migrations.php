@@ -6,12 +6,86 @@ declare(strict_types=1);
  * Garante que após um git pull as novas tabelas e permissões sejam criadas sem perda de dados.
  */
 
+function import_vitoria_equipamentos_pmv(?int $userId = null): int
+{
+    $jsonFile = SGT_ROOT . '/install/vitoria_equipamentos.json';
+    if (!is_file($jsonFile)) {
+        return 0;
+    }
+
+    $items = json_decode((string)file_get_contents($jsonFile), true);
+    if (!is_array($items) || empty($items)) {
+        return 0;
+    }
+
+    $pdo = db();
+
+    // Mapear bairros existentes (lowercase -> id)
+    $bairroMap = [];
+    foreach ($pdo->query('SELECT id, nome FROM bairros')->fetchAll() as $b) {
+        $bairroMap[mb_strtolower(trim((string)$b['nome']), 'UTF-8')] = (int)$b['id'];
+    }
+    if (empty($bairroMap)) {
+        return 0;
+    }
+
+    // Evitar duplicidades em reimportações
+    $existing = [];
+    foreach ($pdo->query('SELECT bairro_id, nome FROM localidades')->fetchAll() as $ex) {
+        $k = (int)$ex['bairro_id'] . '|' . mb_strtolower(trim((string)$ex['nome']), 'UTF-8');
+        $existing[$k] = true;
+    }
+
+    $stmt = $pdo->prepare(
+        'INSERT INTO localidades (bairro_id, nome, tipo, endereco, ponto_referencia, latitude, longitude, observacoes, ativo, criado_por)
+         VALUES (:bid, :nome, :tipo, :end, :ref, :lat, :lng, :obs, 1, :uid)'
+    );
+
+    $inserted = 0;
+    $pdo->beginTransaction();
+    try {
+        foreach ($items as $it) {
+            $bKey = mb_strtolower(trim((string)($it['bairro'] ?? '')), 'UTF-8');
+            $bid = $bairroMap[$bKey] ?? 0;
+            $nome = trim((string)($it['nome'] ?? ''));
+            if ($bid <= 0 || $nome === '') {
+                continue;
+            }
+            $dedup = $bid . '|' . mb_strtolower($nome, 'UTF-8');
+            if (isset($existing[$dedup])) {
+                continue;
+            }
+            $stmt->execute([
+                ':bid'  => $bid,
+                ':nome' => $nome,
+                ':tipo' => (string)($it['tipo'] ?? 'Equipamento Público'),
+                ':end'  => $it['endereco'] ?? null,
+                ':ref'  => $it['ponto_referencia'] ?? null,
+                ':lat'  => $it['lat'] ?? null,
+                ':lng'  => $it['lng'] ?? null,
+                ':obs'  => $it['obs'] ?? 'Fonte: GeoWeb PMV',
+                ':uid'  => $userId,
+            ]);
+            $existing[$dedup] = true;
+            $inserted++;
+        }
+        $pdo->commit();
+    } catch (Throwable) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        return 0;
+    }
+
+    return $inserted;
+}
+
 function ensure_v2_schema(bool $force = false): bool
 {
     if (!sgt_is_installed()) {
         return false;
     }
-    if (!$force && !empty($_SESSION['_sgt_v2_1_schema_ok'])) {
+    if (!$force && !empty($_SESSION['_sgt_v2_2_schema_ok'])) {
         return true;
     }
 
@@ -61,7 +135,15 @@ function ensure_v2_schema(bool $force = false): bool
             }
         }
 
-        $_SESSION['_sgt_v2_1_schema_ok'] = true;
+        // Carregar equipamentos públicos oficiais da PMV (GeoWeb) se a base usar Vitória/ES e ainda não tiver sido carregada
+        if ($hasVitoria > 0) {
+            $hasEquip = (int)$pdo->query("SELECT COUNT(*) FROM localidades WHERE observacoes LIKE 'Fonte: GeoWeb PMV%'")->fetchColumn();
+            if ($hasEquip === 0) {
+                import_vitoria_equipamentos_pmv(null);
+            }
+        }
+
+        $_SESSION['_sgt_v2_2_schema_ok'] = true;
         return true;
     } catch (Throwable) {
         return false;
